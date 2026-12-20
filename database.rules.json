@@ -1,0 +1,18 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "collections": {
+      ".read": "auth != null",
+      "$collectionId": {
+        ".write": "auth != null",
+        ".validate": "newData.hasChild('name') && newData.child('name').isString() && newData.child('name').val().length <= 80",
+        "items": {
+          "$itemId": {
+            ".validate": "newData.hasChildren(['title', 'url']) && newData.child('title').isString() && newData.child('title').val().length <= 120 && newData.child('url').isString() && newData.child('url').val().length <= 4096"
+          }
+        }
+      }
+    }
+  }
+}
