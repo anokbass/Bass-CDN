@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101014">
+  <title>Bass CDN — suas coleções de vídeo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+  <style>
+    :root{color-scheme:dark;--bg:#101014;--panel:#19191f;--line:#303039;--muted:#a3a3ad;--text:#f6f4fa;--accent:#c3f35b;--purple:#a68cff}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -20%,#28243a 0,transparent 42%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
+    header{max-width:1180px;margin:auto;padding:28px 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}.brand{font:700 23px 'Space Grotesk',sans-serif;letter-spacing:-1px}.brand span{color:var(--accent)}.tag{color:var(--muted);font-size:13px}
+    main{max-width:1180px;margin:38px auto;padding:0 24px;display:grid;grid-template-columns:290px minmax(0,1fr);gap:28px}.panel{background:#19191fc9;border:1px solid var(--line);border-radius:18px;padding:20px}.sidebar{align-self:start}.heading{font:600 17px 'Space Grotesk',sans-serif;margin:0 0 16px}.row{display:flex;gap:8px}.input{width:100%;min-width:0;background:#101014;border:1px solid #383842;color:var(--text);border-radius:10px;padding:12px 13px;font:inherit;outline:none}.input:focus{border-color:var(--purple)}button{font:600 14px 'DM Sans',sans-serif;border:0;border-radius:10px;padding:11px 14px;cursor:pointer;transition:.15s}.primary{background:var(--accent);color:#141610;white-space:nowrap}.primary:hover{filter:brightness(1.08);transform:translateY(-1px)}.secondary{background:#ffffff12;color:var(--text);border:1px solid #ffffff12}.danger{color:#ff9e9e;background:transparent;padding:8px}.collection-list{display:grid;gap:7px;margin-top:14px}.collection{width:100%;text-align:left;color:var(--text);background:transparent;border:1px solid transparent;padding:11px;border-radius:10px;display:flex;justify-content:space-between;align-items:center}.collection:hover,.collection.active{background:#ffffff0b;border-color:#ffffff12}.count{font-size:12px;color:var(--muted)}.hint{font-size:12px;line-height:1.55;color:var(--muted);margin:17px 2px 2px}.content{min-width:0}.topline{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin:3px 0 20px}.title{font:700 clamp(25px,4vw,36px) 'Space Grotesk',sans-serif;letter-spacing:-1.3px;margin:0}.subtitle{color:var(--muted);font-size:14px;margin:6px 0 0}.empty{border:1px dashed #454550;border-radius:16px;padding:38px 22px;text-align:center;color:var(--muted);line-height:1.6}.empty strong{color:var(--text)}.items{display:grid;gap:11px}.item{display:flex;align-items:center;gap:13px;background:var(--panel);border:1px solid var(--line);padding:13px;border-radius:13px}.play{width:42px;height:42px;flex:none;border-radius:12px;background:#c3f35b18;color:var(--accent);font-size:17px}.item-info{min-width:0;flex:1}.item-title{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.item-url{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px}.form{display:grid;grid-template-columns:1fr 1.45fr auto;gap:9px;margin-bottom:18px}.video-box{display:none;margin:0 0 18px;background:#050506;border:1px solid var(--line);border-radius:16px;overflow:hidden}.video-box.show{display:block}video{width:100%;max-height:65vh;display:block;background:#000}.playing-label{font-size:12px;color:var(--muted);padding:10px 13px}.modal-title{margin-bottom:12px}.foot{max-width:1180px;margin:0 auto;padding:0 24px 30px;color:#878791;font-size:12px;line-height:1.6}.notice{border-left:2px solid var(--purple);padding-left:10px;margin-top:12px}
+    @media(max-width:760px){header{padding:20px 17px}main{grid-template-columns:1fr;margin:22px auto;padding:0 16px;gap:16px}.sidebar{padding:16px}.collection-list{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}.form{grid-template-columns:1fr}.form button{width:100%}.topline{align-items:center}.tag{font-size:11px}}
+  </style>
+</head>
+<body>
+<header><div class="brand">BASS<span>CDN</span></div><div class="tag">suas sessões, sua seleção</div></header>
+<main>
+  <aside class="panel sidebar">
+    <h2 class="heading">Coleções</h2>
+    <form id="collection-form" class="row"><input id="collection-name" class="input" placeholder="Nome da coleção" maxlength="80" required aria-label="Nome da coleção"><button class="primary" type="submit" aria-label="Criar coleção">+</button></form>
+    <div id="collections" class="collection-list"></div>
+    <p class="hint">Crie uma coleção com qualquer nome e adicione os links de vídeo que quiser.</p>
+  </aside>
+  <section class="content">
+    <div class="topline"><div><h1 id="active-title" class="title">Bass CDN</h1><p class="subtitle">Organize e reproduza links MP4 e HLS.</p></div></div>
+    <div id="no-collection" class="empty"><strong>Comece criando uma coleção.</strong><br>Ela aparecerá aqui para você adicionar os vídeos.</div>
+    <div id="collection-view" hidden>
+      <form id="item-form" class="form">
+        <input id="item-title" class="input" placeholder="Título do vídeo" maxlength="120" required aria-label="Título do vídeo">
+        <input id="item-url" class="input" placeholder="Link .mp4 ou .m3u8" type="url" required aria-label="Link do vídeo">
+        <button class="primary" type="submit">Adicionar vídeo</button>
+      </form>
+      <div id="video-box" class="video-box"><video id="player" controls playsinline crossorigin="anonymous"></video><div id="playing-label" class="playing-label"></div></div>
+      <div id="items" class="items"></div>
+    </div>
+  </section>
+</main>
+<footer class="foot"><div class="notice"><strong>Sobre seus dados:</strong> esta versão salva as coleções somente neste navegador (localStorage); elas não são sincronizadas nem compartilhadas com outros visitantes. O site não hospeda nem retransmite os vídeos. A reprodução depende de o servidor do link permitir acesso/CORS e de você ter direito de acessar o conteúdo. GitHub Pages não consegue fazer proxy de mídia.</div></footer>
+<script>
+(() => {
+  const KEY='basscdn.collections.v1';
+  let data; try{data=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(data))data=[]}catch{data=[]}
+  let activeId=data[0]?.id||null, hls=null;
+  const $=id=>document.getElementById(id);
+  const persist=()=>localStorage.setItem(KEY,JSON.stringify(data));
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function stop(){if(hls){hls.destroy();hls=null}const v=$('player');v.pause();v.removeAttribute('src');v.load();$('video-box').classList.remove('show')}
+  function render(){
+    const list=$('collections');list.innerHTML='';
+    data.forEach(c=>{const b=document.createElement('button');b.className='collection'+(c.id===activeId?' active':'');b.innerHTML=`<span>${esc(c.name)}</span><span class="count">${c.items.length}</span>`;b.onclick=()=>{activeId=c.id;stop();render()};list.appendChild(b)});
+    const c=data.find(x=>x.id===activeId);$('no-collection').hidden=!!c;$('collection-view').hidden=!c;
+    if(!c){$('active-title').textContent='Bass CDN';return}
+    $('active-title').textContent=c.name;
+    const items=$('items');items.innerHTML='';
+    c.items.forEach((it,i)=>{const row=document.createElement('div');row.className='item';row.innerHTML=`<button class="play" aria-label="Reproduzir ${esc(it.title)}">▶</button><div class="item-info"><div class="item-title">${esc(it.title)}</div><div class="item-url">${esc(it.url)}</div></div><button class="danger" aria-label="Remover ${esc(it.title)}">Remover</button>`;row.querySelector('.play').onclick=()=>play(it);row.querySelector('.danger').onclick=()=>{if(confirm(`Remover “${it.title}”?`)){c.items.splice(i,1);persist();render()}};items.appendChild(row)})
+  }
+  function play(it){
+    stop();const video=$('player'),url=it.url.trim();$('playing-label').textContent=`Reproduzindo: ${it.title}`;$('video-box').classList.add('show');
+    const isHls=/\.m3u8(?:$|[?#])/i.test(url);
+    if(isHls&&window.Hls&&Hls.isSupported()){hls=new Hls({enableWorker:true});hls.loadSource(url);hls.attachMedia(video);hls.on(Hls.Events.ERROR,(_,d)=>{if(d.fatal)alert('Não foi possível carregar o HLS. O servidor pode bloquear CORS ou o link pode ter expirado.')})}
+    else if(isHls&&video.canPlayType('application/vnd.apple.mpegurl'))video.src=url;
+    else video.src=url;
+    video.play().catch(()=>{});$('video-box').scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+  $('collection-form').addEventListener('submit',e=>{e.preventDefault();const name=$('collection-name').value.trim();if(!name)return;const c={id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),name,items:[]};data.push(c);activeId=c.id;persist();e.target.reset();render()});
+  $('item-form').addEventListener('submit',e=>{e.preventDefault();const c=data.find(x=>x.id===activeId);if(!c)return;const title=$('item-title').value.trim(),url=$('item-url').value.trim();try{const u=new URL(url);if(!['http:','https:'].includes(u.protocol))throw 0}catch{alert('Insira um link HTTP ou HTTPS válido.');return}c.items.push({title,url});persist();e.target.reset();render()});
+  render();
+})();
+</script>
+</body>
+</html>
